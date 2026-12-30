@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan de Lectura Bíblica Cronológica — Edición Pop</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#3939FF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gold: #F2BB05;
+      --bg-card: #FFFFFF;
+      --ink: #111111;
+      --ink-muted: #3A3A4A;
+      --dare-devil: #FF5B22;
+      --arctic: #AEE6ED;
+      --royal: #DBB8FF;
+      --electric: #3939FF;
+      --done-bg: #E7F9FC;
+      --border: 3px solid #111111;
+      --shadow: 6px 6px 0px #111111;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: "Lexend", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-gold);
+      background-image: radial-gradient(rgba(17, 17, 17, 0.16) 1.5px, transparent 0);
+      background-size: 16px 16px;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: var(--border);
+      box-shadow: 10px 10px 0px var(--dare-devil);
+      padding: 26px 24px;
+      border-radius: 12px;
+    }
+
+    header {
+      background: var(--arctic);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+
+    .subtitle {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--bg-gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--royal);
+      border: var(--border);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+    }
+
+    .toggle-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .toggle-group input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--electric);
+      cursor: pointer;
+    }
+
+    .date-picker-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .date-picker-wrap input[type="date"] {
+      font-family: "Lexend", system-ui, sans-serif;
+      font-weight: 700;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+
+    .progress-box {
+      margin-bottom: 20px;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 20px;
+      background: #ffffff;
+      border: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--electric),
+        var(--electric) 12px,
+        var(--dare-devil) 12px,
+        var(--dare-devil) 24px
+      );
+      transition: width 0.25s ease;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      font-family: "Lexend", system-ui, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      background: #ffffff;
+      border: 2px solid var(--ink);
+      box-shadow: 3px 3px 0px var(--ink);
+      color: var(--ink);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink);
+    }
+
+    button.active {
+      background: var(--electric);
+      color: #ffffff;
+    }
+
+    .print-btn {
+      background: var(--arctic);
+      color: var(--ink);
+    }
+
+    .reset-btn {
+      margin-left: auto;
+      background: var(--dare-devil);
+      color: #ffffff;
+    }
+
+    .plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding: 4px 6px 10px 2px;
+    }
+
+    .day-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #ffffff;
+      border: var(--border);
+      border-left: 10px solid var(--arctic);
+      box-shadow: 4px 4px 0px var(--ink);
+      border-radius: 8px;
+    }
+
+    .day-card:nth-child(4n + 2) {
+      border-left-color: var(--dare-devil);
+    }
+
+    .day-card:nth-child(4n + 3) {
+      border-left-color: var(--royal);
+    }
+
+    .day-card:nth-child(4n) {
+      border-left-color: var(--bg-gold);
+    }
+
+    .day-card.done {
+      background: var(--done-bg);
+      border-left-color: var(--electric);
+      opacity: 0.9;
+    }
+
+    .day-card.done .reading-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .day-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .day-left input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--electric);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .day-meta {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .day-number {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--electric);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .reading-text {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .era-tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .day-date {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--ink);
+      background: var(--bg-gold);
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .print-sheet-header {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 2px dashed var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Impresión en tamaño Carta (11" x 8.5") — 7 columnas, máx. 3 hojas sin fechas */
+    @page {
+      size: letter landscape;
+      margin: 0.25in;
+    }
+
+    @media print {
+      body {
+        font-family: "Lexend", system-ui, sans-serif;
+        background: #ffffff !important;
+        background-image: none !important;
+        padding: 0;
+        margin: 0;
+      }
+
+      .container {
+        max-width: 100%;
+        width: 100%;
+        border: 1.5px solid #000000;
+        box-shadow: none;
+        padding: 6px 8px;
+        border-radius: 0;
+      }
+
+      header {
+        background: #ffffff !important;
+        box-shadow: none;
+        border: 1.5px solid #000000;
+        padding: 5px 10px;
+        margin-bottom: 6px;
+      }
+
+      header .subtitle {
+        display: none;
+      }
+
+      header h1 {
+        font-size: 13pt;
+        margin: 0;
+      }
+
+      .controls,
+      .filter-bar,
+      .progress-box,
+      footer {
+        display: none !important;
+      }
+
+      .plan-list {
+        max-height: none;
+        overflow: visible;
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 4px;
+        padding: 0;
+        align-content: start;
+      }
+
+      .print-sheet-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        grid-column: 1 / -1;
+        border-bottom: 1.5px solid #000000;
+        padding: 4px 8px;
+        margin: 2px 0 4px;
+        font-size: 8.4pt;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        background: #f5f5f5 !important;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      .print-page-break {
+        grid-column: 1 / -1;
+        break-before: page;
+        page-break-before: always;
+        height: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+
+      .day-card {
+        box-shadow: none;
+        border: 0.85px solid #222222;
+        border-left-width: 3.5px;
+        padding: 4px 6px;
+        border-radius: 3px;
+        break-inside: avoid;
+        gap: 5px;
+        align-items: center;
+      }
+
+      .day-left {
+        gap: 5px;
+        min-width: 0;
+        width: 100%;
+      }
+
+      .day-left input[type="checkbox"] {
+        width: 11px;
+        height: 11px;
+        margin: 0;
+      }
+
+      .day-number {
+        font-size: 6.5pt;
+        line-height: 1.1;
+        letter-spacing: 0.2px;
+      }
+
+      .reading-text {
+        font-size: 7.2pt;
+        line-height: 1.15;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .era-tag,
+      .day-date {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="subtitle">Edición Cronológica</div>
+      <h1>Plan de Lectura Bíblica</h1>
+    </header>
+
+    <div class="controls">
+      <label class="toggle-group">
+        <input type="checkbox" id="selfPacedToggle" />
+        <span>Modo Autodidacta (ocultar fechas)</span>
+      </label>
+
+      <div class="date-picker-wrap" id="startDateWrap">
+        <label for="startDate">Inicio:</label>
+        <input type="date" id="startDate" />
+      </div>
+    </div>
+
+    <div class="progress-box">
+      <div class="progress-label">
+        <span>Progreso de lectura</span>
+        <span id="progressText">0 / 365 días (0%)</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="active" data-filter="all">Todos</button>
+      <button data-filter="pending">Pendientes</button>
+      <button data-filter="done">Completados</button>
+      <button class="print-btn" id="printLetterBtn">Imprimir Carta (11"×8.5")</button>
+      <button class="reset-btn" id="resetBtn">Reiniciar progreso</button>
+    </div>
+
+    <div class="plan-list" id="planList"></div>
+
+    <footer>
+      Guardado automáticamente en este navegador
+    </footer>
+  </div>
+
+  <script>
+    const CHRONO_BLOCKS = [
+      { era: "Orígenes", book: "Génesis", start: 1, end: 11 },
+      { era: "Época Patriarcal", book: "Job", start: 1, end: 42 },
+      { era: "Patriarcas", book: "Génesis", start: 12, end: 50 },
+      { era: "El Éxodo", book: "Éxodo", start: 1, end: 40 },
+      { era: "Ley en el Sinaí", book: "Levítico", start: 1, end: 27 },
+      { era: "Desierto", book: "Números", start: 1, end: 36 },
+      { era: "Discursos de Moisés", book: "Deuteronomio", start: 1, end: 34 },
+      { era: "Conquista", book: "Josué", start: 1, end: 24 },
+      { era: "Jueces", book: "Jueces", start: 1, end: 21 },
+      { era: "Jueces", book: "Rut", start: 1, end: 4 },
+      { era: "Reino Unido", book: "1 Samuel", start: 1, end: 31 },
+      { era: "Reino Unido", book: "2 Samuel", start: 1, end: 24 },
+      { era: "Reino Unido", book: "1 Crónicas", start: 1, end: 29 },
+      { era: "Adoración", book: "Salmos", start: 1, end: 150 },
+      { era: "Sabiduría", book: "Proverbios", start: 1, end: 31 },
+      { era: "Sabiduría", book: "Eclesiastés", start: 1, end: 12 },
+      { era: "Sabiduría", book: "Cantares", start: 1, end: 8 },
+      { era: "Reino Dividido", book: "1 Reyes", start: 1, end: 22 },
+      { era: "Reino Dividido", book: "2 Reyes", start: 1, end: 25 },
+      { era: "Exilio y Profetas", book: "Isaías", start: 1, end: 66 },
+      { era: "Exilio y Profetas", book: "Jeremías", start: 1, end: 52 },
+      { era: "Exilio y Profetas", book: "Lamentaciones", start: 1, end: 5 },
+      { era: "Exilio y Profetas", book: "Ezequiel", start: 1, end: 48 },
+      { era: "Exilio y Profetas", book: "Daniel", start: 1, end: 12 },
+      { era: "Profetas Menores", book: "Oseas", start: 1, end: 14 },
+      { era: "Profetas Menores", book: "Joel", start: 1, end: 3 },
+      { era: "Profetas Menores", book: "Amós", start: 1, end: 9 },
+      { era: "Profetas Menores", book: "Abdías", start: 1, end: 1 },
+      { era: "Profetas Menores", book: "Jonás", start: 1, end: 4 },
+      { era: "Profetas Menores", book: "Miqueas", start: 1, end: 7 },
+      { era: "Profetas Menores", book: "Nahúm", start: 1, end: 3 },
+      { era: "Profetas Menores", book: "Habacuc", start: 1, end: 3 },
+      { era: "Profetas Menores", book: "Sofonías", start: 1, end: 3 },
+      { era: "Retorno", book: "Esdras", start: 1, end: 10 },
+      { era: "Retorno", book: "Nehemías", start: 1, end: 13 },
+      { era: "Retorno", book: "Ester", start: 1, end: 10 },
+      { era: "Retorno", book: "Hageo", start: 1, end: 2 },
+      { era: "Retorno", book: "Zacarías", start: 1, end: 14 },
+      { era: "Retorno", book: "Malaquías", start: 1, end: 4 },
+      { era: "Evangelios", book: "Lucas", start: 1, end: 24 },
+      { era: "Evangelios", book: "Mateo", start: 1, end: 28 },
+      { era: "Evangelios", book: "Marcos", start: 1, end: 16 },
+      { era: "Evangelios", book: "Juan", start: 1, end: 21 },
+      { era: "Iglesia Primitiva", book: "Hechos", start: 1, end: 28 },
+      { era: "Epístolas", book: "Santiago", start: 1, end: 5 },
+      { era: "Epístolas", book: "Gálatas", start: 1, end: 6 },
+      { era: "Epístolas", book: "1 Tesalonicenses", start: 1, end: 5 },
+      { era: "Epístolas", book: "2 Tesalonicenses", start: 1, end: 3 },
+      { era: "Epístolas", book: "1 Corintios", start: 1, end: 16 },
+      { era: "Epístolas", book: "2 Corintios", start: 1, end: 13 },
+      { era: "Epístolas", book: "Romanos", start: 1, end: 16 },
+      { era: "Epístolas", book: "Efesios", start: 1, end: 6 },
+      { era: "Epístolas", book: "Filipenses", start: 1, end: 4 },
+      { era: "Epístolas", book: "Colosenses", start: 1, end: 4 },
+      { era: "Epístolas", book: "Filemón", start: 1, end: 1 },
+      { era: "Epístolas", book: "1 Timoteo", start: 1, end: 6 },
+      { era: "Epístolas", book: "Tito", start: 1, end: 3 },
+      { era: "Epístolas", book: "2 Timoteo", start: 1, end: 4 },
+      { era: "Epístolas", book: "1 Pedro", start: 1, end: 5 },
+      { era: "Epístolas", book: "2 Pedro", start: 1, end: 3 },
+      { era: "Epístolas", book: "Hebreos", start: 1, end: 13 },
+      { era: "Epístolas", book: "1 Juan", start: 1, end: 5 },
+      { era: "Epístolas", book: "2 Juan", start: 1, end: 1 },
+      { era: "Epístolas", book: "3 Juan", start: 1, end: 1 },
+      { era: "Epístolas", book: "Judas", start: 1, end: 1 },
+      { era: "Profecía Final", book: "Apocalipsis", start: 1, end: 22 }
+    ];
+
+    function buildPlan365(targetDays = 365, maxPerDay = 4) {
+      const blocksWithCounts = CHRONO_BLOCKS.map((b, idx) => ({
+        ...b,
+        idx,
+        totalChapters: b.end - b.start + 1,
+        days: 1
+      }));
+
+      const allocatedDays = blocksWithCounts.length;
+      const remainingDays = targetDays - allocatedDays;
+      const totalChapters = blocksWithCounts.reduce((sum, b) => sum + b.totalChapters, 0);
+
+      const remainders = blocksWithCounts.map((b) => {
+        const exactExtra = (b.totalChapters / totalChapters) * remainingDays;
+        const extra = Math.floor(exactExtra);
+        b.days += extra;
+        return { idx: b.idx, frac: exactExtra - extra };
+      });
+
+      let assigned = blocksWithCounts.reduce((sum, b) => sum + b.days, 0);
+      remainders.sort((a, b) => b.frac - a.frac);
+      let rIdx = 0;
+      while (assigned < targetDays) {
+        blocksWithCounts[remainders[rIdx % remainders.length].idx].days += 1;
+        assigned += 1;
+        rIdx += 1;
+      }
+
+      let guard = 0;
+      while (guard < 5000) {
+        guard += 1;
+        const overloaded = blocksWithCounts.find(
+          (b) => Math.ceil(b.totalChapters / b.days) > maxPerDay
+        );
+        if (!overloaded) break;
+
+        const donor = [...blocksWithCounts]
+          .filter((b) => b.days > 1 && b.totalChapters / (b.days - 1) <= maxPerDay)
+          .sort((a, b) => (b.days - b.totalChapters / maxPerDay) - (a.days - b.totalChapters / maxPerDay))[0];
+
+        if (!donor) break;
+        donor.days -= 1;
+        overloaded.days += 1;
+      }
+
+      const days = [];
+      for (const b of blocksWithCounts) {
+        const base = Math.floor(b.totalChapters / b.days);
+        let extra = b.totalChapters % b.days;
+        let current = b.start;
+
+        for (let d = 0; d < b.days; d++) {
+          const count = base + (extra > 0 ? 1 : 0);
+          if (extra > 0) extra -= 1;
+          const endCh = Math.min(current + count - 1, b.end);
+          const range = current === endCh ? `${current}` : `${current}–${endCh}`;
+          days.push({
+            day: days.length + 1,
+            era: b.era,
+            reading: `${b.book} ${range}`
+          });
+          current = endCh + 1;
+        }
+      }
+      return days;
+    }
+
+    const planData = buildPlan365(365, 4);
+    const STORAGE_KEY = "pop_bible_plan_365_v4";
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {
+      completed: {},
+      selfPaced: false,
+      startDate: new Date().toISOString().split("T")[0],
+      filter: "all"
+    };
+
+    const planListEl = document.getElementById("planList");
+    const selfPacedToggle = document.getElementById("selfPacedToggle");
+    const startDateInput = document.getElementById("startDate");
+    const startDateWrap = document.getElementById("startDateWrap");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const printLetterBtn = document.getElementById("printLetterBtn");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatDate(baseDateStr, offsetDays) {
+      const d = new Date(baseDateStr + "T00:00:00");
+      d.setDate(d.getDate() + offsetDays);
+      return d.toLocaleDateString("es-ES", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    function updateProgress() {
+      const total = planData.length;
+      const doneCount = planData.filter(item => state.completed[item.day]).length;
+      const pct = Math.round((doneCount / total) * 100);
+      progressText.textContent = `${doneCount} / ${total} días (${pct}%)`;
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function render() {
+      selfPacedToggle.checked = state.selfPaced;
+      startDateInput.value = state.startDate;
+      startDateWrap.classList.toggle("hidden", state.selfPaced);
+
+      document.querySelectorAll(".filter-bar button[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      planListEl.innerHTML = "";
+
+      planData.forEach((item, index) => {
+        const isDone = !!state.completed[item.day];
+        if (state.filter === "pending" && isDone) return;
+        if (state.filter === "done" && !isDone) return;
+
+        const card = document.createElement("div");
+        card.className = `day-card ${isDone ? "done" : ""}`;
+
+        const dateBadge = state.selfPaced
+          ? ""
+          : `<div class="day-date print-hide-date">${formatDate(state.startDate, index)}</div>`;
+
+        card.innerHTML = `
+          <div class="day-left">
+            <input type="checkbox" ${isDone ? "checked" : ""} data-day="${item.day}" />
+            <div class="day-meta">
+              <span class="day-number">Día ${item.day}</span>
+              <span class="reading-text">${item.reading}</span>
+              <span class="era-tag">${item.era}</span>
+            </div>
+          </div>
+          ${dateBadge}
+        `;
+
+        card.querySelector("input").addEventListener("change", (e) => {
+          state.completed[item.day] = e.target.checked;
+          saveState();
+          updateProgress();
+          render();
+        });
+
+        planListEl.appendChild(card);
+      });
+
+      updateProgress();
+    }
+
+    const PRINT_MAX_SHEETS = 3;
+
+    function removePrintHeaders() {
+      planListEl.querySelectorAll(".print-only-node").forEach((el) => el.remove());
+    }
+
+    function buildPrintHeaders() {
+      removePrintHeaders();
+
+      const cards = Array.from(planListEl.querySelectorAll(".day-card"));
+      if (!cards.length) return;
+
+      const totalPages = Math.min(PRINT_MAX_SHEETS, cards.length);
+      const daysPerSheet = Math.ceil(cards.length / totalPages);
+
+      for (let p = 0; p < totalPages; p++) {
+        const startIdx = p * daysPerSheet;
+        if (startIdx >= cards.length) break;
+        const endIdx = Math.min(startIdx + daysPerSheet - 1, cards.length - 1);
+
+        const firstDay = cards[startIdx].querySelector(".day-number")?.textContent || "";
+        const lastDay = cards[endIdx].querySelector(".day-number")?.textContent || "";
+
+        if (p > 0) {
+          const breaker = document.createElement("div");
+          breaker.className = "print-page-break print-only-node";
+          planListEl.insertBefore(breaker, cards[startIdx]);
+        }
+
+        const header = document.createElement("div");
+        header.className = "print-sheet-header print-only-node";
+        header.innerHTML = `
+          <span>Hoja ${p + 1} de ${totalPages} • Carta (11"×8.5")</span>
+          <span>${firstDay} – ${lastDay}</span>
+        `;
+        planListEl.insertBefore(header, cards[startIdx]);
+      }
+    }
+
+    window.addEventListener("beforeprint", buildPrintHeaders);
+    window.addEventListener("afterprint", removePrintHeaders);
+
+    selfPacedToggle.addEventListener("change", (e) => {
+      state.selfPaced = e.target.checked;
+      saveState();
+      render();
+    });
+
+    startDateInput.addEventListener("change", (e) => {
+      state.startDate = e.target.value;
+      saveState();
+      render();
+    });
+
+    document.querySelectorAll(".filter-bar button[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        saveState();
+        render();
+      });
+    });
+
+    printLetterBtn.addEventListener("click", () => {
+      buildPrintHeaders();
+      window.print();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      if (confirm("¿Seguro que deseas reiniciar todo tu progreso de lectura?")) {
+        state.completed = {};
+        saveState();
+        render();
+      }
+    });
+
+    render();
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.error("Error registrando Service Worker:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
