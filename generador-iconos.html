@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Generador de Íconos PWA — Biblia 365</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #F2BB05;
+      --dare: #FF5B22;
+      --arctic: #AEE6ED;
+      --royal: #DBB8FF;
+      --electric: #3939FF;
+      --ink: #111111;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 28px 16px;
+      font-family: "Lexend", system-ui, sans-serif;
+      background: var(--gold);
+      background-image: radial-gradient(rgba(17, 17, 17, 0.16) 1.5px, transparent 0);
+      background-size: 16px 16px;
+      color: var(--ink);
+    }
+
+    .wrap {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 3px solid var(--ink);
+      box-shadow: 10px 10px 0px var(--dare);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.6rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    p {
+      margin: 0 0 20px;
+      font-size: 0.92rem;
+      color: #333;
+    }
+
+    .previews {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: var(--arctic);
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0px var(--ink);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .card span {
+      display: block;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    canvas {
+      display: block;
+      border: 3px solid var(--ink);
+      border-radius: 20px;
+      background: var(--gold);
+    }
+
+    #preview192 {
+      width: 160px;
+      height: 160px;
+    }
+
+    #preview512 {
+      width: 220px;
+      height: 220px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: "Lexend", system-ui, sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 11px 18px;
+      border: 2.5px solid var(--ink);
+      box-shadow: 4px 4px 0px var(--ink);
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    button:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0px var(--ink);
+    }
+
+    .btn-192 { background: var(--royal); color: var(--ink); }
+    .btn-512 { background: var(--electric); color: #ffffff; }
+    .btn-both { background: var(--dare); color: #ffffff; }
+
+    .hint {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Generador de Íconos PWA</h1>
+    <p>Descarga <strong>icon-192.png</strong> y <strong>icon-512.png</strong> para tu carpeta <code>icons/</code>.</p>
+
+    <div class="previews">
+      <div class="card">
+        <canvas id="canvas192" width="192" height="192" style="display:none;"></canvas>
+        <canvas id="preview192" width="192" height="192"></canvas>
+        <span>192 × 192 px</span>
+      </div>
+      <div class="card">
+        <canvas id="canvas512" width="512" height="512" style="display:none;"></canvas>
+        <canvas id="preview512" width="512" height="512"></canvas>
+        <span>512 × 512 px</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-192" id="dl192">Descargar icon-192.png</button>
+      <button class="btn-512" id="dl512">Descargar icon-512.png</button>
+      <button class="btn-both" id="dlBoth">Descargar ambos</button>
+    </div>
+
+    <div class="hint">
+      Coloca ambos archivos en <code>./icons/</code> junto a tu <code>manifest.json</code>.
+    </div>
+  </div>
+
+  <script>
+    function drawPopIcon(canvas) {
+      const ctx = canvas.getContext("2d");
+      const s = canvas.width;
+      const pad = s * 0.06;
+      const bw = Math.max(4, s * 0.032);
+
+      ctx.clearRect(0, 0, s, s);
+
+      // Fondo Gold
+      ctx.fillStyle = "#F2BB05";
+      ctx.fillRect(0, 0, s, s);
+
+      // Trama de puntos sutil
+      ctx.fillStyle = "rgba(17, 17, 17, 0.16)";
+      const step = s * 0.065;
+      for (let y = step * 0.5; y < s; y += step) {
+        for (let x = step * 0.5; x < s; x += step) {
+          ctx.beginPath();
+          ctx.arc(x, y, s * 0.008, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Sombra sólida Dare Devil
+      const cardX = pad * 1.4;
+      const cardY = pad * 1.4;
+      const cardW = s - pad * 3.2;
+      const cardH = s - pad * 3.2;
+      const radius = s * 0.14;
+
+      function roundRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      // Sombra desplazada
+      ctx.fillStyle = "#FF5B22";
+      roundRect(cardX + s * 0.045, cardY + s * 0.045, cardW, cardH, radius);
+      ctx.fill();
+      ctx.lineWidth = bw;
+      ctx.strokeStyle = "#111111";
+      ctx.stroke();
+
+      // Tarjeta principal blanca
+      ctx.fillStyle = "#FFFFFF";
+      roundRect(cardX, cardY, cardW, cardH, radius);
+      ctx.fill();
+      ctx.stroke();
+
+      // Franja superior Arctic
+      ctx.save();
+      roundRect(cardX, cardY, cardW, cardH, radius);
+      ctx.clip();
+      ctx.fillStyle = "#AEE6ED";
+      ctx.fillRect(cardX, cardY, cardW, cardH * 0.34);
+      ctx.lineWidth = bw;
+      ctx.beginPath();
+      ctx.moveTo(cardX, cardY + cardH * 0.34);
+      ctx.lineTo(cardX + cardW, cardY + cardH * 0.34);
+      ctx.stroke();
+
+      // Detalle Royal en esquina inferior
+      ctx.fillStyle = "#DBB8FF";
+      ctx.fillRect(cardX, cardY + cardH * 0.78, cardW, cardH * 0.22);
+      ctx.beginPath();
+      ctx.moveTo(cardX, cardY + cardH * 0.78);
+      ctx.lineTo(cardX + cardW, cardY + cardH * 0.78);
+      ctx.stroke();
+      ctx.restore();
+
+      // Texto "365" en Electric con borde negro
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.font = `900 ${Math.round(s * 0.26)}px "Lexend", system-ui, sans-serif`;
+      ctx.lineJoin = "round";
+      ctx.lineWidth = Math.max(4, s * 0.035);
+      ctx.strokeStyle = "#111111";
+      const textY = cardY + cardH * 0.56;
+      ctx.strokeText("365", s * 0.48, textY);
+      ctx.fillStyle = "#3939FF";
+      ctx.fillText("365", s * 0.48, textY);
+
+      // Etiqueta superior "BIBLIA"
+      ctx.font = `800 ${Math.round(s * 0.11)}px "Lexend", system-ui, sans-serif`;
+      ctx.fillStyle = "#111111";
+      ctx.fillText("BIBLIA", s * 0.48, cardY + cardH * 0.185);
+    }
+
+    const c192 = document.getElementById("canvas192");
+    const c512 = document.getElementById("canvas512");
+    const p192 = document.getElementById("preview192");
+    const p512 = document.getElementById("preview512");
+
+    function renderAll() {
+      drawPopIcon(c192);
+      drawPopIcon(c512);
+      drawPopIcon(p192);
+      drawPopIcon(p512);
+    }
+
+    function downloadCanvas(canvas, filename) {
+      const link = document.createElement("a");
+      link.download = filename;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    document.getElementById("dl192").addEventListener("click", () => downloadCanvas(c192, "icon-192.png"));
+    document.getElementById("dl512").addEventListener("click", () => downloadCanvas(c512, "icon-512.png"));
+    document.getElementById("dlBoth").addEventListener("click", () => {
+      downloadCanvas(c192, "icon-192.png");
+      setTimeout(() => downloadCanvas(c512, "icon-512.png"), 250);
+    });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(renderAll);
+    } else {
+      renderAll();
+    }
+  </script>
+</body>
+</html>

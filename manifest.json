@@ -1,0 +1,25 @@
+{
+  "name": "Plan de Lectura Bíblica Cronológica",
+  "short_name": "Biblia 365",
+  "description": "Plan cronológico de 365 días (máx. 4 capítulos/día), modo autodidacta e impresión en carta.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F2BB05",
+  "theme_color": "#3939FF",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
